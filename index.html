@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cantik.ai | AI dermatology assistant </title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+      <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new MutationObserver(() => {
+    document.querySelectorAll('div[style*="z-index: 2147483647"]').forEach(el => {
+      if (el.innerText.includes('Made in Bolt')) {
+        el.remove();
+        console.log('Bolt watermark removed');
+      }
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
+
+    <script>
+(function(open) {
+  XMLHttpRequest.prototype.open = function(method, url) {
+    if (url.includes("bolt.new")) {
+      console.warn("Blocked Bolt badge script:", url);
+      return;
+    }
+    open.apply(this, arguments);
+  };
+})(XMLHttpRequest.prototype.open);
+</script>
+
+    <script>
+window.addEventListener('DOMContentLoaded', () => {
+  const scripts = document.querySelectorAll('script[src*="bolt.new"]');
+  scripts.forEach(s => s.remove());
+});
+</script>
+
+    
+  </body>
+
+</html>

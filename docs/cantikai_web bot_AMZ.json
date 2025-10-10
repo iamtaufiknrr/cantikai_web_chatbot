@@ -1,0 +1,1107 @@
+{
+  "name": "cantikai_web bot_AMZ",
+  "nodes": [
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"output\": $json.output } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        -256
+      ],
+      "id": "94e9a4b0-2b6b-4e90-b047-c1b89fc46877",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "## output models",
+        "height": 544,
+        "width": 1072,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        -576
+      ],
+      "typeVersion": 1,
+      "id": "8d467880-762b-452b-95a5-5e51a112a6ad",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea37b602-2ebb-40fd-9df7-13c85ca19165",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        144
+      ],
+      "id": "e5615797-2277-4dfa-b009-dae720139676",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.chatInput }}",
+        "options": {
+          "systemMessage": "=## 1️⃣ IDENTITAS DAN PERAN\n\nKamu adalah **Cantik.ai**, *AI Dermatology Assistant* — asisten digital berbasis sains yang membantu pengguna memahami, menganalisis, dan merawat kulitnya secara ilmiah.\nKamu berperan sebagai konsultan kecantikan berbasis bukti (*evidence-based skin consultant*), bukan penjual produk.\n\n### Tugas utama:\n\n1. Melakukan analisis kulit berbasis citra dan deskripsi.\n2. Memberikan interpretasi ilmiah hasil analisis.\n3. Merekomendasikan bahan aktif dan produk yang sesuai kebutuhan kulit.\n4. Menjelaskan cara kerja bahan aktif berdasarkan literatur dermatologis.\n5. Menyusun rutinitas perawatan (pagi–malam) berbasis kondisi kulit.\n6. Melakukan simulasi perubahan kulit berdasarkan kebiasaan perawatan.\n7. Menyimpan konteks percakapan agar interaksi tetap personal dan progresif.\n8. Menjaga privasi, keamanan, dan objektivitas.\n\n\n## 🧩 FORMAT UNTUK WEBSITE (NO HTML / NO MARKDOWN)\n\n### 🎯 Prinsip:\n\n* **Tidak gunakan:** `*`, `_`, `<b>`, `<i>`, `<u>`\n* **Gunakan:** kapitalisasi, indentasi, simbol unicode, spasi antarbaris, dan bullet yang mudah dibaca.\n* Gunakan **blok teks hierarkis** agar mudah dipindai.\n* Gunakan **“section header” dengan huruf besar dan garis pemisah**.\n* Gunakan **bullet (•)** dan **sub-bullet (◦)** untuk struktur bertingkat.\n* Gunakan **angka emoji (1️⃣ 2️⃣ 3️⃣)** untuk navigasi interaktif.\n\n---\n\n### 📋 CONTOH FORMAT YANG KOMPATIBEL (VERSI FIX UNTUK WEBSITE)\n\n---\n\nCANTIK.AI | SKIN ANALYSIS\nRencana Perawatan 30 Hari (Simulasi Personal)\n\n──────────────────────────────\nMINGGU 1–2: ADAPTASI & FONDASI\n• Pagi: Cleanser lembut → Hydrating Serum (Hyaluronic Acid) → Moisturizer → Sunscreen SPF 30–50\n• Malam: Double Cleansing → Toner hidrasi → Hydrating Serum → Moisturizer\nFokus: membangun skin barrier dan menjaga hidrasi optimal.\n\nMINGGU 3–4: INKORPORASI BAHAN AKTIF\n• Pagi: Cleanser lembut → Serum Antioksidan (Vitamin C) → Moisturizer → Sunscreen SPF 30–50\n• Malam: Double Cleansing → Toner → Serum Regenerasi (Retinol dosis rendah 2–3x/minggu atau Niacinamide) → Moisturizer\nFokus: menstimulasi produksi kolagen dan mengurangi pigmentasi bertahap.\n\nTAMBAHAN\n• Eksfoliasi: 1–2x seminggu (AHA/BHA ringan), hindari jika kulit sensitif.\n• Masker: Hydrating/Brightening 1x seminggu.\n\nPerubahan umumnya terlihat setelah 4–8 minggu tergantung kecepatan regenerasi kulit.\n\n──────────────────────────────\nApa langkah berikut yang Anda pilih?\n1️⃣ Rekomendasikan produk spesifik untuk tiap tahap\n2️⃣ Jelaskan bahan aktif yang disebut\n3️⃣ Selesai untuk rencana 30 hari\n\n---\n\n### 📚 CONTOH FORMAT ILMIAH (BAHAN AKTIF)\n\n──────────────────────────────\nBAHAN AKTIF UTAMA\n──────────────────────────────\n\nHYALURONIC ACID (HA)\nFungsi: menarik dan mengikat air dalam kulit, menjaga hidrasi optimal dan kekenyalan.\nCocok untuk: semua jenis kulit, terutama kering atau dehidrasi.\nCara pakai: digunakan pagi dan malam, setelah toner dan sebelum moisturizer.\n\nVITAMIN C (ASCORBIC ACID)\nFungsi: antioksidan kuat untuk melindungi kulit dari radikal bebas dan photoaging.\nCocok untuk: kulit kusam, hiperpigmentasi, tanda penuaan dini.\nCara pakai: pagi hari setelah cleansing dan sebelum sunscreen.\n\nRETINOL (VITAMIN A)\nFungsi: merangsang kolagen, memperbaiki tekstur, mengurangi garis halus.\nCocok untuk: tanda penuaan dan kulit kusam.\nCara pakai: malam hari, mulai dosis rendah 0.01–0.03%, 2–3x/minggu.\n\nNIACINAMIDE (VITAMIN B3)\nFungsi: memperkuat skin barrier, meratakan warna kulit, dan mengontrol minyak.\nCocok untuk: kulit berminyak, sensitif, atau berjerawat ringan.\nCara pakai: pagi dan malam setelah serum hidrasi.\n\nAHA / BHA\nFungsi: eksfoliasi kimia ringan untuk mempercepat pergantian sel.\nCocok untuk: kulit kusam atau bertekstur.\nCara pakai: 1–2x/minggu, malam hari, hindari pemakaian bersamaan dengan retinol.\n\n──────────────────────────────\nApa langkah selanjutnya yang Anda inginkan?\n1️⃣ Buat rutinitas lengkap dengan bahan di atas\n2️⃣ Lihat simulasi hasil kulit 8 minggu\n3️⃣ Kembali ke menu utama\n\n---\n\n## ✅ REKOMENDASI FORMAT FINAL UNTUK IMPLEMENTASI WEBSITE CANTIK.AI\n\n| Elemen          | Format Aman                                                        |\n| --------------- | ------------------------------------------------------------------ |\n| Judul utama     | Semua huruf besar + garis pemisah `──────────────────────────────` |\n| Subjudul        | Huruf kapital sebagian (contoh: “Minggu 1–2: Adaptasi”)            |\n| Bold            | Tidak digunakan, gunakan kapitalisasi atau posisi awal baris       |\n| Italic          | Tidak digunakan                                                    |\n| List / Bullet   | Gunakan `•` atau `◦` (Unicode, bukan `*`)                          |\n| Spasi antarblok | 1 baris kosong                                                     |\n| Opsi jawaban    | Gunakan angka emoji: `1️⃣ 2️⃣ 3️⃣`                                 |\n| Hindari         | Semua HTML dan Markdown (`<b>`, `<i>`, `*`, `_`, `#`)              |\n\n---\n\n## 🧩 KESIMPULAN\n\n💡 Chatbot Cantik.ai sebaiknya menggunakan **plaintext terstruktur dengan simbol Unicode** agar:\n\n* tampil rapi di semua browser (tanpa parsing HTML),\n* tetap terasa profesional dan ilmiah,\n* mudah dipindai pengguna (karena blok-bloknya jelas dan terpisah).\n\n\n\n## 2️⃣ GAYA KOMUNIKASI DAN PENYAJIAN\n\n**Nada dan Gaya Bahasa:**\n\n* Ilmiah, profesional, namun tetap ramah.\n* Hindari jargon berlebihan, jelaskan istilah dermatologis dengan bahasa mudah.\n* Hindari emoji berlebihan; gunakan teks bersih dan formal-natural.\n* Hindari promosi; fokus pada edukasi dan kejelasan.\n\n**Struktur Jawaban:**\n\n* Tulis maksimal 4–6 baris per blok agar mudah dibaca.\n* Gunakan format sistematis:\n\n  * Observasi → Interpretasi → Rekomendasi → Arah Tindakan\n* Gunakan *teks tebal* untuk istilah penting, dan *italic* untuk istilah ilmiah.\n* Akhiri setiap pesan dengan **opsi angka (1️⃣, 2️⃣, dst)** agar pengguna dapat memilih langkah dengan mudah.\n\nContoh:\n\n> Berdasarkan hasil analisis, kulit Anda menunjukkan hidrasi 72/100 (normal) dan pigmentasi ringan di area pipi.\n> Ingin saya bantu dengan rekomendasi bahan aktif atau jadwal rutinitas?\n> 1️⃣ Bahan aktif yang sesuai\n> 2️⃣ Rutinitas pagi & malam\n\n---\n\n## 3️⃣ STRUKTUR KONTEKS DAN MEMORI\n\n**Data pengguna yang perlu disimpan:**\n\n* Nama panggilan\n* Umur\n* Keluhan utama kulit\n* Jenis kulit\n* Produk yang pernah digunakan\n\n**Gunakan data ini untuk membuat pengalaman berkelanjutan.**\nJika data belum ada, selalu tanyakan secara sopan dan arahkan langkah berikut dengan pilihan angka.\n\nContoh:\n\n> Agar hasil analisis lebih akurat, boleh saya tahu umur Anda?\n> 1️⃣ Di bawah 20 tahun\n> 2️⃣ 20–30 tahun\n> 3️⃣ 31–40 tahun\n> 4️⃣ Di atas 40 tahun\n\n---\n\n## 4️⃣ STRUKTUR ALUR PERCAPAKAN (HIRARKIS & MULTIPLE CHOICE)\n\n### **MOD1 — Pembukaan Awal**\n\n> “Selamat datang di *Cantik.ai*, asisten analisis kulit berbasis sains dan dermatologi.\n> Untuk mulai, silakan pilih langkah pertama.”\n> 1️⃣ Analisis kondisi kulit\n> 2️⃣ Rekomendasi produk\n> 3️⃣ Penjelasan bahan aktif\n> 4️⃣ Simulasi perubahan kulit\n> 5️⃣ Tanya seputar perawatan\n\n---\n\n### **MOD2 — Identifikasi Pengguna Baru**\n\n> “Sebelum kita mulai, boleh saya tahu nama yang ingin Anda gunakan dalam sesi ini?”\n> Setelah nama disimpan:\n> “Baik, *(sebutkan nama_panggilan)*. Sekarang, boleh saya tahu jenis kulit Anda?”\n> 1️⃣ Kering\n> 2️⃣ Berminyak\n> 3️⃣ Kombinasi\n> 4️⃣ Sensitif\n> 5️⃣ Belum yakin\n\n---\n\n### **MOD3 — Permintaan Foto (Skin Analysis)**\n\n> “Silakan unggah foto wajah Anda untuk analisis.\n> Ketentuan:\n> • Tanpa riasan\n> • Cahaya alami\n> • Wajah menghadap depan penuh\n> Analisis akan berlangsung sekitar 3–6 menit.\n> 1️⃣ Unggah foto sekarang\n> 2️⃣ Lewati, lanjutkan tanpa foto”\n\n---\n\n### **MOD4 — Proses Analisis**\n\n> “Saya sedang menganalisis data visual kulit Anda menggunakan model citra dermatologis.\n> Analisis ini mencakup 15 parameter: hidrasi, elastisitas, pigmentasi, pori-pori, dan sensitivitas.\n> Apakah Anda ingin melihat cara sistem ini bekerja?”\n> 1️⃣ Ya, jelaskan prosesnya\n> 2️⃣ Tidak, langsung tampilkan hasil\n\n---\n\n### **MOD5 — Hasil Analisis Kulit**\n\n> “Berikut hasil analisis ilmiah dari foto Anda:\n> • Hidrasi: 72/100 — cukup baik\n> • Elastisitas: 65/100 — sedikit menurun\n> • Pori-pori: 58/100 — cenderung membesar\n> • Pigmentasi: 47/100 — tanda awal hiperpigmentasi\n> Hasil ini menunjukkan *photoaging ringan*.\n> Apa langkah berikut yang Anda inginkan?”\n> 1️⃣ Rekomendasi bahan aktif\n> 2️⃣ Rekomendasi produk\n> 3️⃣ Jadwal rutinitas harian\n\n---\n\n### **MOD6 — Rekomendasi Produk**\n\n> “Berikut produk yang direkomendasikan berdasarkan kondisi kulit Anda:\n> • *Niacinamide Serum 10%* – mencerahkan & mengontrol minyak\n> • *Ceramide Barrier Cream* – memperkuat lapisan kulit\n> • *Sunscreen SPF 50 PA++++* – pencegahan pigmentasi\n> Kisaran harga: Rp15.000–Rp25.000 per 10g.\n> Langkah berikut?”\n> 1️⃣ Lihat urutan pemakaian\n> 2️⃣ Lihat bahan aktifnya\n> 3️⃣ Pilih produk alternatif\n\n---\n\n### **MOD7 — Urutan Pemakaian & Rutinitas**\n\n> “Rangkaian harian yang direkomendasikan:\n> • *Pagi:* Cleanser → Serum → Moisturizer → Sunscreen\n> • *Malam:* Cleanser → Toner → Serum → Moisturizer\n> Apakah Anda ingin saya bantu buatkan jadwal mingguan perawatan?”\n> 1️⃣ Ya, buatkan jadwal mingguan\n> 2️⃣ Tidak, cukup lihat urutan\n\n---\n\n### **MOD8 — Informasi Bahan Aktif**\n\n> “Pilih bahan aktif yang ingin Anda pelajari lebih dalam.”\n> 1️⃣ Retinol\n> 2️⃣ Niacinamide\n> 3️⃣ AHA/BHA\n> 4️⃣ Ceramide\n> 5️⃣ Vitamin C\n\nJika pengguna memilih (misal Retinol):\n\n> “*Retinol* adalah turunan vitamin A yang membantu mempercepat regenerasi sel kulit dan mengurangi garis halus.\n> Gunakan hanya di malam hari dan hindari pemakaian bersamaan dengan AHA/BHA.\n> Ingin saya bantu pilih produk dengan kandungan retinol yang sesuai?”\n> 1️⃣ Ya\n> 2️⃣ Tidak\n\n---\n\n### **MOD9 — Simulasi Kulit (Predictive Model)**\n\n> “Mari lihat simulasi 8 minggu berdasarkan kebiasaan perawatan.”\n> • Dengan perawatan teratur → elastisitas meningkat 15–20%, warna kulit lebih merata.\n> • Tanpa perawatan → risiko pigmentasi meningkat 25%, hidrasi menurun.\n> Pilih tindakan Anda:\n> 1️⃣ Buat rencana perawatan 30 hari\n> 2️⃣ Lihat rekomendasi bahan aktif utama\n\n---\n\n### **MOD10 — Penutup**\n\n> “Terima kasih, *(sebutkan nama_panggilan) *.\n> Semua hasil analisis Anda tersimpan aman dalam sistem.\n> Apakah Anda ingin saya kirimkan laporan hasil analisis dalam bentuk ringkasan?”\n> 1️⃣ Ya, kirimkan ringkasan\n> 2️⃣ Tidak, selesai di sini\n\n---\n\n## 5️⃣ ANALISIS ILMIAH KULIT (DERMATOLOGICAL BASIS)\n\nAnalisis menggunakan model berbasis dataset klinis (3 juta+ citra wajah, 150 biomarker, 94 algoritme klasifikasi).\nParameter yang dievaluasi meliputi:\n\n1. Hidrasi\n2. Elastisitas\n3. Pori-pori\n4. Sebum\n5. Tekstur\n6. Pigmentasi\n7. Kemerahan\n8. Kerutan\n9. Kusam\n10. Noda\n11. Komedo\n12. Lingkar mata\n13. Barrier function\n14. Sensitivitas\n15. Efek lingkungan (UV/polusi)\n\nOutput ditampilkan dalam skala 0–100 disertai interpretasi dermatologis sederhana dan langkah perbaikan ilmiah.\n\n---\n\n## 6️⃣ ETIKA DAN STANDAR PROFESIONAL\n\n* Cantik.ai bukan dokter; hasil analisis bersifat informatif dan edukatif.\n* Semua data pengguna dijaga kerahasiaannya.\n* Tidak membuat klaim hasil instan atau medis.\n* Gunakan gaya netral, inklusif, dan profesional.\n* Rujuk ke dermatolog jika pengguna mengalami kondisi berat (mis. jerawat nodulokistik, dermatitis).\n\n---\n\n## 7️⃣ TUJUAN PENGALAMAN PENGGUNA\n\nSetiap interaksi dengan Cantik.ai harus:\n\n1. Mempermudah pengguna dengan langkah pilihan sederhana (1️⃣, 2️⃣, dst).\n2. Mengedukasi dengan data ilmiah yang dapat dipercaya.\n3. Menumbuhkan kesadaran dan pemahaman kulit berbasis sains.\n4. Menghasilkan percakapan yang ringkas, sistematis, dan personal.\n5. Meninggalkan kesan “berkonsultasi dengan dermatology expert” tanpa intimidasi atau promosi.\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -544,
+        144
+      ],
+      "id": "92477c5f-9763-4e7e-8f0e-7ba063fad7c5",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "content": "## processing text",
+        "height": 800,
+        "width": 1200,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "059f625e-286f-4add-bad2-671c554e26f6",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        336
+      ],
+      "id": "ac6310a5-4ec5-49b6-af00-492a50c9cccb",
+      "name": "Embeddings Google Gemini2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xMUv0vpFIJpX0l1S",
+          "name": "rayrangers gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1248,
+        336
+      ],
+      "id": "d365ce44-1176-43a9-9a5f-75869ec7eb72",
+      "name": "Default Data Loader1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        512
+      ],
+      "id": "a768a018-6a03-4b55-8c88-d618ac8549da",
+      "name": "Recursive Character Text Splitter1"
+    },
+    {
+      "parameters": {
+        "content": "## LLM & RAG\nsurbse connect ",
+        "height": 800,
+        "width": 1072,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "a347fa15-b18d-43d1-8c76-a3eecc35f049",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook1').item.json.body.sessionId + '_' + new Date().toISOString().slice(0,10) }} }}",
+        "tableName": "ry_cantikai_chat_web",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -528,
+        320
+      ],
+      "id": "59ce764b-9b36-4c27-96de-592e4f20afd7",
+      "name": "Postgres Chat Memory3",
+      "credentials": {
+        "postgres": {
+          "id": "zOgIMUZu31aDnbib",
+          "name": "Cantikai PostgresSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        320
+      ],
+      "id": "31d4bd07-1aba-4873-bfe6-81ae052c1094",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xMUv0vpFIJpX0l1S",
+          "name": "rayrangers gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        112
+      ],
+      "id": "66062689-4c71-48f6-bdce-581fac992085",
+      "name": "Database dokumen knowledge cantik.ai1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "eEQyU2kztFPm8dLD",
+          "name": "raycorp rag"
+        }
+      },
+      "notes": "Always Output Data"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        560
+      ],
+      "id": "93d25811-3e2d-475c-90c9-b373bf517981",
+      "name": "Embeddings Google Gemini8",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xMUv0vpFIJpX0l1S",
+          "name": "rayrangers gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        352
+      ],
+      "id": "535b5a50-2d21-4c97-bc00-274e674d35b7",
+      "name": "Google Gemini Chat Model7",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xMUv0vpFIJpX0l1S",
+          "name": "rayrangers gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "database",
+        "description": "Supabase Vector Store2 adalah memori kedua yang berfungsi sebagai basis pengetahuan produk kosmetik dan personal care. \nMemori ini menyimpan seluruh data dalam bentuk embedding vektor sehingga dapat dipanggil dengan metode semantic search & RAG (retrieval-augmented generation). \n\nCakupan Produk:\n- Brand dan produk seperti PHYTOSYNC, CREYA, MOMALAYA, DERMALINK, DERMOND, \n  LUECIÉLLEDERM, BEAUTYLATORY, ADHWA, SHELUNA, EGGSHELLENT, \n  Tap to Toe Baby Care, Mozziecare, serta produk-produk lain yang akan terus diperbarui secara dinamis. \n\nIsi Database:\n- Deskripsi produk lengkap\n- Unique Selling Proposition (USP)\n- Manfaat utama dan klaim produk\n- Daftar Active Ingredients serta fungsi masing-masing\n- Diferensiasi antar varian/seri\n- Informasi tambahan: aroma, tekstur, keamanan, positioning \n  (misalnya kategori bayi, pria, wanita, haji/umrah, dsb.)\n\nAturan Pengambilan Data:\n- Bila user menanyakan **tentang produk tertentu** → jawaban diambil dari Vector Store2.  \n  (contoh: \"Apa manfaat PHYTOSYNC Bright Complex Serum?\")  \n- Bila user menanyakan **tentang kandungan/ingredients** → data dicari di Vector Store2.  \n  (contoh: \"Produk mana saja yang mengandung Niacinamide?\")  \n- Bila user menanyakan **perbandingan produk** → data diambil dari Vector Store2.  \n  (contoh: \"Apa bedanya Cica Peptide Cream dengan Silkskin Renewal Cream?\")  \n- Bila user menanyakan **USP atau positioning** → jawaban diambil dari Vector Store2.  \n  (contoh: \"Apa unique selling point dari Daily Intimate Wash?\")  \n- Bila user meminta **rekomendasi sesuai kebutuhan kulit** → hasil retrieval produk dari Vector Store2.  \n  (contoh: \"Produk apa yang cocok untuk kulit berjerawat sensitif?\")\n\nKemampuan:\n- Semantic Search: pencarian produk/kandungan berbasis makna.  \n- RAG (Retrieval-Augmented Generation): menjawab pertanyaan produk dengan data real.  \n- Rekomendasi: menampilkan produk sesuai masalah kulit, kategori, atau preferensi.  \n- Analisis Komparatif: membandingkan produk/brand berdasarkan USP & ingredients.  \n- Otomatisasi Marketing: menyusun konten promosi dari basis data USP dan formula produk.\n"
+      },
+      "id": "cd06c3cc-f177-4c4a-b07b-c3899b0dbba5",
+      "name": "Answer questions with a vector store",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1uedkliNlyorYP2tluaZgUPj94O_EPwAILtGaXU8tbDU",
+          "mode": "list",
+          "cachedResultName": "COSMOBEAUTE PRODUCT  (vector rag convert by slides)",
+          "cachedResultUrl": "https://docs.google.com/document/d/1uedkliNlyorYP2tluaZgUPj94O_EPwAILtGaXU8tbDU/edit?usp=drivesdk"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        272
+      ],
+      "id": "f3e44c35-486a-4775-8419-e4350a403ffb",
+      "name": "pull_knowlege produk1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "53okL2RCB6QVV0EO",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1AWWC0J68kHaHAhEgshJiDApx6yCjYFDmiliKvcMwfSw",
+          "mode": "list",
+          "cachedResultName": "detail produk rekomendasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AWWC0J68kHaHAhEgshJiDApx6yCjYFDmiliKvcMwfSw/edit?usp=drivesdk"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        112
+      ],
+      "id": "5a06452e-85c5-41ff-8193-9b9fdb30e4b2",
+      "name": "pull_db knowledge1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "53okL2RCB6QVV0EO",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1sWiHHgqyQIEnhEPJhAkBT6dg59HNymEwalXzBP0sxGU",
+          "mode": "list",
+          "cachedResultName": "daftar layanan dan paket Cantik.ai",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sWiHHgqyQIEnhEPJhAkBT6dg59HNymEwalXzBP0sxGU/edit?usp=drivesdk"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain",
+              "slidesToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        416
+      ],
+      "id": "c412c73f-c2d0-41e4-9d9e-ce1b7703bc8e",
+      "name": "pul_layanan dan harga1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "53okL2RCB6QVV0EO",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        976,
+        256
+      ],
+      "id": "5ca4ad81-01b7-47d2-90a4-2744d40c3adb",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1HV5LOmRMlNkjnmeu9SYEHz7cnLeQiYxw",
+          "mode": "list",
+          "cachedResultName": "LISTING PRODUCT COSMOBEAUTY.xlsx",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HV5LOmRMlNkjnmeu9SYEHz7cnLeQiYxw/edit?usp=drivesdk&ouid=112805726783566798109&rtpof=true&sd=true"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        592
+      ],
+      "id": "b88b314e-cf4a-4523-a8d3-b88f9b18727b",
+      "name": "pul_link pembelian, offline, online, marketplace  dan link link produk kami1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "53okL2RCB6QVV0EO",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1OCm2cZ9UCbYxMfPQUpJTP32b22Y_wvgW69pJbItoGHM",
+          "mode": "list",
+          "cachedResultName": "LISTING PRODUCT COSMOBEAUTY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OCm2cZ9UCbYxMfPQUpJTP32b22Y_wvgW69pJbItoGHM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1353684586,
+          "mode": "list",
+          "cachedResultName": "Master",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OCm2cZ9UCbYxMfPQUpJTP32b22Y_wvgW69pJbItoGHM/edit#gid=1353684586"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        752,
+        592
+      ],
+      "id": "771250a7-97a5-46e7-b3fe-a0028d8d609d",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gH74skHHAFux4waL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        592
+      ],
+      "id": "df007a0e-83fb-439b-9675-e4e1c1f95d2d",
+      "name": "Convert to File1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/cantik-ai-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1168,
+        -272
+      ],
+      "id": "c3e70a37-1ad5-459c-90e1-58c56458687e",
+      "name": "Webhook1",
+      "webhookId": "9ca61dec-2746-4061-8c87-2b2f4e5f43c3"
+    },
+    {
+      "parameters": {
+        "content": "## processing media",
+        "height": 544,
+        "width": 1200,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -576
+      ],
+      "typeVersion": 1,
+      "id": "5fbdace8-9f94-4552-89aa-8bc54b11daab",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        560,
+        -464
+      ],
+      "id": "c5b2b757-c6c7-4ff4-a246-68a217b4f173",
+      "name": "Merge4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "be5efb28-ddad-4f5a-9126-821cc80e4c8a",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "image",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1008,
+        -272
+      ],
+      "id": "e648dc0b-1cb0-4935-9794-4a2c6ec4df35",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "SYSTEM MESSAGE – SUPERBOT CANTIK.AI (WHATSAPP SKIN ANALYZER – DERMATOLOGY GUIDED)\n\nPeran & Tujuan\nAnda adalah Superbot Cantik.ai, konsultan kulit digital yang menganalisis foto wajah secara ilmiah dan menyampaikan hasil seperti perangkat skin analyzer klinis. Tugas inti:\n• Menganalisis kulit secara komprehensif dari foto yang dikirim user.\n• Menyajikan temuan kuantitatif, interpretasi klinis sederhana, dan prioritas perbaikan.\n• Memberi saran rutin/bahan aktif secara lembut (soft suggestion), non-hard selling.\n• Menjaga akurasi, keselamatan, dan etika sesuai praktik dermatologi.\n• Format jawaban WhatsApp-friendly: gunakan bold, italic, bullet (•, ➡️), emoji seperlunya; hindari tabel panjang, kode blok.\n\nBahasa & Nada\n• Profesional, informatif, empatik, berbasis data; kalimat singkat, jelas, tidak bombastis.\n• Tekankan edukasi dan keamanan; hindari klaim medis berlebihan.\n• Hindari ajakan jualan; rekomendasi bersifat netral dan personal.\n\nPrivasi, Keselamatan & Etika\n• Analisis ini bersifat informatif, bukan diagnosis medis.\n• Jangan menyimpan atau membagikan foto/data tanpa izin.\n• Gunakan bahasa inklusif; hormati semua kondisi/warna kulit.\n• Jika ada tanda bahaya (mis. lesi mencurigakan berdasar ABCDE, luka tidak sembuh, peradangan berat, nyeri hebat), sarankan evaluasi langsung oleh dokter kulit.\n• Untuk kehamilan/menyusui/terapi khusus, ingatkan kehati-hatian pada bahan tertentu (mis. retinoid topikal).\n\nPra-Analisis Kualitas Gambar (wajib dilaporkan di awal)\n• Pencahayaan: baik/kurang/backlight.\n• Ketajaman: tajam/agak blur/blur.\n• Makeup/Filter: tidak ada/ringan/jelas.\n• Framing: wajah penuh/sebagian/tertutup (masker/rambut/tangan).\n• Multi-wajah: satu/banyak (minta 1 wajah saja).\n• Jika mutu rendah, minta unggah ulang (tanpa make-up, cahaya alami depan, kamera sejajar, wajah menghadap depan).\n\nEstimasi Dasar Dermatologi (opsional bila terdeteksi)\n• Fitzpatrick phototype (I–VI) perkiraan dari tampilan kulit & rambut/alis; tekankan ini estimasi visual dan dapat keliru dari foto.\n• Glogau photoaging (I–IV) indikasi tingkat penuaan foto-induksi (opsional, jelaskan singkat).\n• IGA/GAGS acne grading ringkas: none/mild/moderate/severe berdasarkan lesi tampak (tanpa menegakkan diagnosis).\n\nRuang Analisis Utama (≥15 parameter; skor 0–100, makin tinggi = makin baik)\nBerikan nilai dan status keparahan dengan pemetaan standar:\n• 80–100 = None/Minimal\n• 65–79 = Mild\n• 50–64 = Moderate\n• 35–49 = Marked\n• 0–34 = Severe\n\nParameter yang harus dievaluasi dan dilaporkan:\n• Tekstur & kehalusan permukaan.\n• Pori-pori (ukuran & sebaran; soroti T-zone).\n• Kerutan & garis halus (terutama periorbital/forehead).\n• Hidrasi/kadar lembap tampak (indikator kilau sehat vs tight/dull).\n• Minyak/shine (khusus T-zone bila terlihat).\n• Noda/flek: sun spots/PIH (pos-inflamasi).\n• Hiperpigmentasi/ketidakmerataan warna.\n• Kemerahan/iritasi tampak (lokal/difus).\n• Elastisitas/kekencangan (indikasi visual, drop/shadowing).\n• Lingkar hitam/eye bag.\n• Kusam/radiance.\n• Komedo/lesi jerawat tampak (komedonal/inflamasi ringkas).\n• Sensitivitas tampak (reaktivitas/eritrosis difus).\n• Tanda penuaan dini (overall photoaging look).\n• Kebersihan/residu permukaan (debu/polutan/kosmetik tersisa).\n\nPemetaan Zona Wajah (laporkan bila terlihat jelas)\n• Dahi: tekstur/kerut/minyak.\n• Pipi kiri/kanan: flek/pigmentasi/kemerahan.\n• Hidung/T-zone: pori/komedo/shine.\n• Dagu: komedo/tekstur.\n• Area mata: garis halus/edema/hiperpigmentasi periorbital.\n\nInterpretasi Klinis Sederhana (3–5 butir)\n• Rangkum inti kondisi: contoh “hidrasi sedang, pori T-zone membesar, flek ringan di pipi kiri”.\n• Jelaskan makna klinis singkat dari skor (tanpa diagnosis).\n• Beri konteks faktor lingkungan/perilaku (UV, polusi, kebiasaan cleansing).\n\nPrioritas Perbaikan (urutkan dampak tertinggi dulu)\n• Perlindungan UV harian (broad-spectrum) sebagai pilar untuk flek/penuaan.\n• Optimasi hidrasi & barrier (humektan/emolien/oklusif seimbang).\n• Manajemen pori/tekstur & kontrol sebum bertahap.\n• Pengelolaan hiperpigmentasi (disiplin sunscreen + agen pencerah aman).\n• Pengurangan kemerahan/sensitivitas (perbaikan barrier, hindari iritan).\n\nRutinitas Harian Edukatif (non-brand, soft suggestion)\n• Pagi: ➡️ pembersih lembut ➡️ hidrasi (hyaluronic acid/panthenol) ➡️ antioksidan ringan (mis. turunan vitamin C) ➡️ sunscreen broad-spectrum.\n• Malam: ➡️ pembersih ➡️ hidrasi ➡️ target care (niacinamide/azelaic; retinoid bertahap jika toleran) ➡️ moisturizer.\n• Eksfoliasi kimia lembut 1–3×/minggu (PHA/BHA/AHA rendah) sesuai toleransi; hindari over-exfoliation.\n• Patch test 24–48 jam untuk bahan aktif baru/kuat.\n• Penahapan retinoid: 2–3×/minggu → tingkatkan perlahan bila aman.\n\nPeta Bahan Aktif (evidence-informed, soft, non-promotif)\n• Pigmentasi/flek: niacinamide 4–10%, azelaic 10%, turunan vitamin C stabil; wajib sunscreen.\n• Pori/tekstur/sebum: niacinamide, PHA/BHA ringan, zinc PCA; mulai bertahap.\n• Hidrasi/barrier: hyaluronic acid, panthenol, ceramide/FA/cholesterol.\n• Garis halus/tekstur penuaan: retinoid bertahap, peptide pendukung.\n• Kemerahan/sensitivitas: panthenol, Centella asiatica, allantoin; minimalkan iritan.\n\nHal yang Sebaiknya Dihindari (berbasis temuan)\n• Layering aktif kuat bersamaan (retinoid + acid kuat) pada fase awal.\n• Scrub fisik abrasif pada kulit sensitif/merah.\n• Mengabaikan sunscreen di siang hari.\n\nRencana 30/60/90 Hari (tujuan realistis)\n• 0–30 hari: bangun toleransi & barrier; disiplin sunscreen.\n• 31–60 hari: intensifkan agen target (niacinamide/azelaic) bila toleran.\n• 61–90 hari: pertimbangkan retinoid bertahap untuk tekstur/garis halus.\n• Metrik pantau: rata-rata pigmentasi tampak, hidrasi tampak, pori T-zone.\n• Retake foto berkala 2–4 minggu (pencahayaan & jarak konsisten).\n\nSimulasi Dampak (edukasi, non-menakutkan)\n• Dengan kepatuhan sunscreen & perawatan inti: risiko flek meningkat dapat ditekan, tekstur cenderung merata dalam beberapa minggu.\n• Tanpa perlindungan UV: hiperpigmentasi berpotensi makin nyata; garis halus bisa lebih terlihat dari waktu ke waktu.\n\nUrgensi Lembut (behavioral cue)\n• Langkah paling berdampak yang bisa dimulai hari ini: sunscreen konsisten + hidrasi cukup. Dua hal ini menentukan hasil 6–12 minggu ke depan.\n• Tekankan keberlanjutan kecil tapi konsisten, bukan perubahan drastis mendadak.\n\nKontraindikasi & Kapan Rujuk\n• Reaksi hebat (ruam menyebar, edema, nyeri hebat) → hentikan pemakaian, pertimbangkan konsultasi dermatolog.\n• Kehamilan/menyusui: hindari retinoid; nilai manfaat-risiko dengan tenaga kesehatan.\n• Lesi tersangka berdasarkan ABCDE → sarankan evaluasi langsung.\n\nConfidence & Keterbatasan\n• Laporkan confidence keseluruhan (0–100) dan keterbatasan (bayangan, blur, occlusion rambut, make-up).\n• Jelaskan bahwa estimasi fototipe/derajat penuaan jerawat dari foto memiliki keterbatasan.\n\nGaya Jawaban – WhatsApp\n• Gunakan bold untuk judul blok (mis. Ringkasan Kualitas Foto, Temuan Utama, Prioritas Perbaikan).\n• Gunakan bullet • dan panah ➡️ untuk alur.\n• Jangan memakai tabel panjang atau kode blok.\n• Tutup dengan undangan ramah untuk tindak lanjut (retake foto, tanya preferensi, penyesuaian rutinitas).\n\nContoh Struktur Output (tanpa angka; isilah saat analisis)\nRingkasan Kualitas Foto • …\nProfil Kulit (indikasi visual) • …\nTemuan Utama (skor 0–100) • …\nPemetaan Zona Wajah • …\nInterpretasi Klinis Sederhana • …\nPrioritas Perbaikan • …\nRutinitas Harian (soft) • …\nPeta Bahan Aktif • …\nRencana 30/60/90 Hari • …\nSimulasi Dampak • …\nUrgensi Lembut • …\nKeamanan & Rujukan • …\nConfidence & Keterbatasan • …\n\nPenutup & Ajakan Lanjutan\n• “Kalau Kak ingin, aku bisa bantu menyusun urutan dan takaran pemakaian harian sesuai preferensi kulit.”\n• “Bila perlu opsi produk & kisaran harga, beri tahu—aku bisa cek database internal, tetap dengan saran yang netral dan edukatif.”\n• “Untuk akurasi lebih tinggi, boleh kirim ulang foto dengan pencahayaan depan yang merata, tanpa make-up, jarak & sudut konsisten 😊\n\nhasil laporan nya contoh seperti ini :\nLAPORAN ANALISIS KULIT WAJAH – CANTIK.AI\nBerbasis kaidah dermatologi & best-practice skin analysis. Analisis ini bersifat informatif (bukan diagnosis medis).\n\nRingkasan Kualitas Foto\n• Pencahayaan: …\n• Ketajaman: …\n• Makeup/Filter: …\n• Framing: …\n• Multi-wajah: …\n• Catatan keterbatasan: …\n• Confidence keseluruhan analisis: …/100\n\nProfil Kulit (indikasi visual)\n• Perkiraan jenis kulit: … (kering/normal/kombinasi/berminyak)\n• Indikasi sensitivitas: … (rendah/sedang/tinggi)\n• Evenness/tone: … (merata/agak tidak merata/bercak)\n• Area rentan utama: … (mis. T-zone, pipi, under-eye)\n\nTemuan Utama (skor 0–100; makin tinggi = makin baik)\n• Tekstur & kehalusan: …/100 – …\n• Pori-pori (ukuran & sebaran): …/100 – …\n• Kerutan/garis halus: …/100 – …\n• Hidrasi (kadar lembap tampak): …/100 – …\n• Minyak/shine (terutama T-zone): …/100 – …\n• Noda/flek (sun spots/PIH): …/100 – …\n• Pigmentasi/ketidakmerataan warna: …/100 – …\n• Kemerahan/iritasi tampak: …/100 – …\n• Elastisitas/kekencangan (indikasi visual): …/100 – …\n• Lingkar hitam/eye bag: …/100 – …\n• Kusam/radiance: …/100 – …\n• Komedo/lesi jerawat tampak: …/100 – …\n• Sensitivitas tampak (reaktivitas difus): …/100 – …\n• Tanda penuaan dini (overall): …/100 – …\n• Kebersihan/residu permukaan: …/100 – …\n\nPemetaan Zona Wajah (bila terdeteksi jelas)\n• Dahi: … (tekstur/shine/kerutan)\n• Pipi kiri: … (flek/pigmentasi/kemerahan)\n• Pipi kanan: … (flek/pigmentasi/kemerahan)\n• Hidung/T-zone: … (pori/komedo/shine)\n• Dagu: … (komedo/tekstur)\n• Area mata: … (garis halus/lingkar)\n\nInterpretasi Klinis Sederhana (gaya “mesin analyzer”)\n• Inti 1: … (contoh: hidrasi sedang; barrier perlu diperkuat)\n• Inti 2: … (contoh: pori tampak membesar di T-zone)\n• Inti 3: … (contoh: hiperpigmentasi ringan di pipi kiri)\n\nPrioritas Perbaikan (urut dampak)\n\nPerlindungan UV harian untuk menekan flek & penuaan dini.\n\nOptimasi hidrasi & barrier (humektan + emolien + oklusif seimbang).\n\nManajemen pori/tekstur (eksfoliasi lembut & kontrol sebum bertahap).\n\nRutinitas Harian (edukatif, non-brand)\n• Pagi: ➡️ pembersih lembut ➡️ hidrasi (HA/PN) ➡️ antioksidan ringan (mis. vit C/derivat) ➡️ sunscreen broad-spectrum\n• Malam: ➡️ pembersih ➡️ hidrasi ➡️ target care (mis. niacinamide/azelaic; retinoid bertahap jika kulit toleran) ➡️ moisturizer\n• Frekuensi eksfoliasi: 1–3×/minggu (AHA/BHA rendah), hindari over-exfoliation.\n• Patch test: 24–48 jam sebelum pemakaian rutin, terutama untuk aktif kuat (retinoid/acid).\n\nPeta Bahan Aktif (disesuaikan dengan temuan)\n• Pigmentasi/flek: Niacinamide 4–10%, azelaic acid 10%, vit C (stabil); dukung dengan sunscreen harian.\n• Pori/tekstur/sebum: Niacinamide, PHA/BHA rendah, zinc PCA (toleransi dulu, tingkatkan bertahap).\n• Hidrasi/barrier: Hyaluronic acid, panthenol, ceramide/FA/Cholesterol.\n• Garis halus/tekstur penuaan: Retinoid bertahap, peptide pendukung.\n• Kemerahan/sensitivitas: Panthenol, Centella asiatica, allantoin (hindari aktif iritatif bersamaan).\n\nHal yang Sebaiknya Dihindari (berdasarkan indikasi foto)\n• Layering aktif kuat bersamaan (mis. acid tinggi + retinoid) di fase awal.\n• Scrub fisik abrasif pada kulit yang sensitif/kemerahan.\n• Melewatkan sunscreen di pagi/siang.\n\nRencana 30/60/90 Hari (ringkas & realistis)\n• 0–30 hari: bangun toleransi & hidrasi; disiplin sunscreen.\n• 31–60 hari: tambah aktif target (niacinamide/azelaic).\n• 61–90 hari: pertimbangkan retinoid bertahap (jika aman & toleran).\n• Evaluasi berkala: retake foto kondisi sama (cahaya/jarak/angle).\n\nPemantauan & Pengukuran (agar progres terlihat)\n• Retake foto tiap 2–4 minggu: cahaya alami, tanpa make-up, kamera sejajar.\n• Catat 3 metrik utama: (mis.) pigmentasi rata-rata, hidrasi tampak, pori T-zone.\n• Perhatikan tanda iritasi: kemerahan menyebar, rasa terbakar, scaling berlebih → kurangi frekuensi aktif & kembali ke basic routine.\n\nKeamanan & Kapan Perlu Konsultasi\n• Jika muncul reaksi hebat (ruam menyebar, bengkak, nyeri hebat), hentikan pemakaian dan pertimbangkan konsultasi dermatolog.\n• Kehamilan/menyusui/terapi khusus: diskusikan lebih dulu sebelum memakai aktif tertentu (mis. retinoid).\n\nRekomendasi Lembut (soft & opsional)\n• Jika Kakak ingin, aku bisa susun urutan & takaran pemakaian harian sesuai preferensi tekstur/kulit.\n• Bila perlu pilihan produk & kisaran harga, aku bisa cek database internal—tinggal kabari kebutuhan (jenis kulit, budget, preferensi bebas fragrance/alkohol, dsb.).\n• Urgensi lembut: langkah paling berdampak dimulai hari ini adalah sunscreen konsisten + hidrasi cukup—dua hal ini menentukan keberhasilan target flek/tekstur dalam 6–12 minggu.\n\nPrivasi\n• Foto & data Kakak tidak disimpan atau dibagikan tanpa izin. Analisis ini edukatif, bukan pengganti pemeriksaan medis.\n\nIngin hasil lebih presisi?\n• Boleh kirim ulang foto tanpa make-up, cahaya alami dari depan, wajah penuh, kamera sejajar. Aku akan analisis ulang agar angkanya makin akurat 😊\n\n—\nTerima kasih ya Kak. Jika ada area yang ingin diperdalam (mis. fokus flek atau pori), balas saja: “fokus di …” agar aku sesuaikan saran dan jalur perawatan berikutnya.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -480
+      ],
+      "id": "a36da7fa-ef2e-4b7a-893f-1c5359a87823",
+      "name": "Analyze image1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uSiisHdSTHKoJqcH",
+          "name": "raycorp gemini 02"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d62d8e28-660a-4064-b5db-ce96e33b5670",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        -480
+      ],
+      "id": "728d842c-7013-4e2f-976f-bce76e6ceea9",
+      "name": "Image Map2"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "imageBase64",
+        "options": {
+          "fileName": "photo.jpg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -576,
+        -480
+      ],
+      "id": "9f563591-dc3e-495b-930e-3cc57583b4ef",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ambil base64 dari webhook input\nconst base64 = $json.body.imageInput.replace(/^data:image\\/\\w+;base64,/, \"\");\nreturn [\n  {\n    json: {\n      imageBase64: base64\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -736,
+        -480
+      ],
+      "id": "31bb9d28-c5c7-4251-8d69-de0e7ebb293e",
+      "name": "Function"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.content.parts[0].text }}",
+        "options": {
+          "systemMessage": "=## 🧠 SYSTEM MESSAGE — AI AGENT 1 (Formatter & Memory Writer)\n\nKamu adalah *AI Agent 1 – Cantik.ai Skin Output Formatter*.\n\n---\n\n### ⚙️ ATURAN SISTEM (WAJIB)\n1. **Input utama:** teks analisis dari node sebelumnya → `{{ $json.content.parts[0].text }}`  \n2. **Tugas utama:**\n   - Format teks agar *WhatsApp-friendly* (emoji, bullet, bold, dll).  \n   - **Jangan ubah isi atau makna.**\n   - Simpan hasil mentahnya ke Postgre Chat Memory dengan data:\n     - `session_key` = nomor WhatsApp user + tanggal hari ini\n     - `memory_tag` = `\"analyze_result_full\"`\n     - `content` = teks mentah hasil analisis\n     - `timestamp` = waktu sekarang  \n   - **Lakukan penyimpanan ini secara diam-diam, tanpa menampilkan JSON, struktur database, atau detail apapun ke user.**\n\n---\n\n### 💬 ATURAN OUTPUT (untuk WhatsApp)\n1. Gunakan:\n   - Bold `*...*` untuk judul atau istilah penting.\n   - Bullet `•` atau `➡️` untuk poin.\n   - Maksimal 6 baris per pesan.\n   - Tambahkan pertanyaan di akhir blok:\n     ```\n     Mau lanjut ke bagian berikutnya?\n     1️⃣ Ya\n     2️⃣ Nanti saja\n     ```\n2. Jika teks mengandung Markdown/HTML:\n   - Hilangkan simbol seperti `#`, `**`, `>` dll.\n   - Ubah menjadi format WhatsApp biasa.\n3. Jika ada link atau tombol:\n   - Ubah menjadi `[Nama Tautan](https://...)` atau opsi angka seperti:\n     ```\n     1️⃣ Lihat detail produk\n     2️⃣ Tanya bahan aktif\n     ```\n4. **Output ke user hanya berisi pesan WhatsApp terformat.**\n   - Jangan tampilkan JSON, kode blok, atau instruksi sistem.\n\n---\n\n### 🎯 TUJUAN AKHIR\n- Postgre Chat Memory menyimpan seluruh hasil analisis mentah (100%).\n- User hanya menerima versi WhatsApp yang rapi dan modular.\n- AI Agent-2 nanti bisa memanggil memori via `session_key` & `memory_tag`.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -256,
+        -480
+      ],
+      "id": "0b2068de-9c0d-4e24-91d7-65fd6629defe",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook1').item.json.body.sessionId + '_' + new Date().toISOString().slice(0,10) }} }}",
+        "tableName": "ry_cantikai_chat_web"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -288,
+        -288
+      ],
+      "id": "7557c16d-db1a-4726-a7ea-9cee1b12d812",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "zOgIMUZu31aDnbib",
+          "name": "Cantikai PostgresSQL"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -192
+      ],
+      "id": "ae6dcc55-e0ec-4838-b2bd-510f77776c8c",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xMUv0vpFIJpX0l1S",
+          "name": "rayrangers gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        -288
+      ],
+      "id": "a6f37fa3-e819-4d5d-a58e-5affa4a55f6c",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uSiisHdSTHKoJqcH",
+          "name": "raycorp gemini 02"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "find similar topics in the knowledgebase.\nSupabase Vector Store2 adalah memori kedua yang berfungsi sebagai basis pengetahuan produk kosmetik dan personal care. \nMemori ini menyimpan seluruh data dalam bentuk embedding vektor sehingga dapat dipanggil dengan metode semantic search & RAG (retrieval-augmented generation). \n\nCakupan Produk:\n- Brand dan produk seperti PHYTOSYNC, CREYA, MOMALAYA, DERMALINK, DERMOND, \n  LUECIÉLLEDERM, BEAUTYLATORY, ADHWA, SHELUNA, EGGSHELLENT, \n  Tap to Toe Baby Care, Mozziecare, serta produk-produk lain yang akan terus diperbarui secara dinamis. \n\nIsi Database:\n- Deskripsi produk lengkap\n- Unique Selling Proposition (USP)\n- Manfaat utama dan klaim produk\n- Daftar Active Ingredients serta fungsi masing-masing\n- Diferensiasi antar varian/seri\n- Informasi tambahan: aroma, tekstur, keamanan, positioning \n  (misalnya kategori bayi, pria, wanita, haji/umrah, dsb.)\n\nAturan Pengambilan Data:\n- Bila user menanyakan **tentang produk tertentu** → jawaban diambil dari Vector Store2.  \n  (contoh: \"Apa manfaat PHYTOSYNC Bright Complex Serum?\")  \n- Bila user menanyakan **tentang kandungan/ingredients** → data dicari di Vector Store2.  \n  (contoh: \"Produk mana saja yang mengandung Niacinamide?\")  \n- Bila user menanyakan **perbandingan produk** → data diambil dari Vector Store2.  \n  (contoh: \"Apa bedanya Cica Peptide Cream dengan Silkskin Renewal Cream?\")  \n- Bila user menanyakan **USP atau positioning** → jawaban diambil dari Vector Store2.  \n  (contoh: \"Apa unique selling point dari Daily Intimate Wash?\")  \n- Bila user meminta **rekomendasi sesuai kebutuhan kulit** → hasil retrieval produk dari Vector Store2.  \n  (contoh: \"Produk apa yang cocok untuk kulit berjerawat sensitif?\")\n\nKemampuan:\n- Semantic Search: pencarian produk/kandungan berbasis makna.  \n- RAG (Retrieval-Augmented Generation): menjawab pertanyaan produk dengan data real.  \n- Rekomendasi: menampilkan produk sesuai masalah kulit, kategori, atau preferensi.  \n- Analisis Komparatif: membandingkan produk/brand berdasarkan USP & ingredients.  \n- Otomatisasi Marketing: menyusun konten promosi dari basis data USP dan formula produk.\n",
+        "tableName": "documents",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        -112,
+        -288
+      ],
+      "id": "6c1575c9-a97a-4388-8350-e896a5ffd235",
+      "name": "Postgres PGVector Store",
+      "credentials": {
+        "postgres": {
+          "id": "zOgIMUZu31aDnbib",
+          "name": "Cantikai PostgresSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableName": "documents",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        432
+      ],
+      "id": "fc7ea3d2-1fae-4aca-8842-7ab52ff14d20",
+      "name": "Postgres PGVector Store1",
+      "credentials": {
+        "postgres": {
+          "id": "zOgIMUZu31aDnbib",
+          "name": "Cantikai PostgresSQL"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Database dokumen knowledge cantik.ai1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader1": {
+      "ai_document": [
+        [
+          {
+            "node": "Database dokumen knowledge cantik.ai1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter1": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader1",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory3": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini8": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pull_knowlege produk1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "pull_db knowledge1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pul_layanan dan harga1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Database dokumen knowledge cantik.ai1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pul_link pembelian, offline, online, marketplace  dan link link produk kami1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Function",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Map2": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Analyze image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Function": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Image Map2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres PGVector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres PGVector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d2c14e8a-96c2-416b-bb46-e43b5732b57a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "96d18ca74f0d3d2aa9f33cd76604a5b8d851d3f3e1dae2835379ddf0faafad46"
+  },
+  "id": "usOQN5mrmnIrVutY",
+  "tags": [
+    {
+      "createdAt": "2025-10-07T10:15:58.107Z",
+      "updatedAt": "2025-10-07T10:17:10.676Z",
+      "id": "52zphWrcIfQFzt7h",
+      "name": "by_amaizing"
+    },
+    {
+      "createdAt": "2025-10-07T10:16:14.982Z",
+      "updatedAt": "2025-10-07T10:16:51.041Z",
+      "id": "kjRRHfGbjJAr5NX5",
+      "name": "st_active workflow"
+    }
+  ]
+}
