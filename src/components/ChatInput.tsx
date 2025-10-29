@@ -1,22 +1,16 @@
 import { useState, useRef, KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mic, MicOff, Image as ImageIcon, X } from 'lucide-react';
+import { Send, Image as ImageIcon, X } from 'lucide-react';
 
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
   onSendImage: (image: string) => void;
-  isListening: boolean;
-  onStartListening: () => void;
-  onStopListening: () => void;
   disabled?: boolean;
 }
 
 export const ChatInput = ({
   onSendMessage,
   onSendImage,
-  isListening,
-  onStartListening,
-  onStopListening,
   disabled,
 }: ChatInputProps) => {
   const [input, setInput] = useState('');
@@ -112,22 +106,6 @@ export const ChatInput = ({
             style={{ minHeight: '44px', maxHeight: '120px' }}
           />
         </div>
-
-        <button
-          onClick={isListening ? onStopListening : onStartListening}
-          disabled={disabled}
-          className={`flex-shrink-0 w-10 h-10 rounded-full border transition-all flex items-center justify-center group ${
-            isListening
-              ? 'bg-red-500 border-red-400 animate-pulse'
-              : 'bg-white/20 dark:bg-white/10 border-cyan-200/40 dark:border-cyan-400/30 hover:bg-white/30 dark:hover:bg-white/15 hover:border-cyan-300/60 dark:hover:border-cyan-400/50'
-          } disabled:opacity-50 disabled:cursor-not-allowed`}
-        >
-          {isListening ? (
-            <MicOff className="w-5 h-5 text-white" />
-          ) : (
-            <Mic className="w-5 h-5 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform" />
-          )}
-        </button>
 
         <motion.button
           onClick={handleSend}

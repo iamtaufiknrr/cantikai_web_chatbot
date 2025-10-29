@@ -6,28 +6,14 @@ import { sendToN8n, generateSessionId } from './lib/n8n';
 import { parseResponseForInfographic, extractHighlights } from './utils/responseParser';
 import { useTheme } from './hooks/useTheme';
 import { useLanguage, translations } from './hooks/useLanguage';
-import { useSpeech } from './hooks/useSpeech';
 import { useProfile } from './hooks/useProfile';
 import { HolographicBackground } from './components/HolographicBackground';
 import { Header } from './components/Header';
 import { ChatBubble } from './components/ChatBubble';
 import { ChatInput } from './components/ChatInput';
 import { TypingIndicator } from './components/TypingIndicator';
-import { ProfilePanel } from './components/ProfilePanel';
 import { ProfileModal } from './components/ProfileModal';
-import { SessionInsightsPanel } from './components/SessionInsightsPanel';
 import { QuickRepliesOverlay } from './components/QuickRepliesOverlay';
-
-const sanitizeForSpeech = (text: string) => {
-  return text
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
-    .replace(/[*_`~>#^+=\[\](){}|-]/g, ' ')
-    .replace(/https?:\/\/\S+/g, ' ')
-    .replace(/[^\p{L}\p{N}\s,.!?%/()-]/gu, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-};
 
 const profileHasInformation = (profile: UserProfile): boolean => {
   return (
@@ -154,7 +140,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId] = useState(() => generateSessionId());
   const [isTestMode, setIsTestMode] = useState(false);
-  const [speakerEnabled, setSpeakerEnabled] = useState(true);
   const [showQuickReplies, setShowQuickReplies] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const { profile, hasProfileData, updateProfile, resetProfile } = useProfile();
@@ -163,7 +148,6 @@ function App() {
   const profileInitializedRef = useRef(false);
   const { theme, toggleTheme } = useTheme();
   const { language, toggleLanguage } = useLanguage();
-  const { isListening, isSpeaking, startListening, stopListening, speak, stopSpeaking, isSupported } = useSpeech(language);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -173,22 +157,6 @@ function App() {
     scrollToBottom();
   }, [messages]);
 
-  const speakIfAllowed = useCallback(
-    (text: string) => {
-      if (!speakerEnabled || !isSupported || language !== 'id') {
-        return;
-      }
-
-      const prepared = sanitizeForSpeech(text);
-      if (!prepared) {
-        return;
-      }
-
-      stopSpeaking();
-      speak(prepared);
-    },
-    [language, speakerEnabled, speak, stopSpeaking, isSupported]
-  );
 
   useEffect(() => {
     const greetingContent = translations[language].greeting;
@@ -200,8 +168,7 @@ function App() {
       timestamp: new Date(),
     };
     setMessages([greeting]);
-    speakIfAllowed(greetingContent);
-  }, [language, speakIfAllowed]);
+  }, [language]);
 
   useEffect(() => {
     if (!profileInitializedRef.current) {
@@ -241,9 +208,8 @@ function App() {
         },
       };
       setMessages((prev) => [...prev, profileMessage]);
-      speakIfAllowed(summary);
     }
-  }, [profile, hasProfileData, language, speakIfAllowed]);
+  }, [profile, hasProfileData, language]);
 
   const handleSendMessage = async (content: string, type: 'text' | 'image' = 'text', imageData?: string) => {
     const userMessage: Message = {
@@ -304,13 +270,12 @@ function App() {
           confidence: response.metadata?.confidence,
           recommendationType: response.metadata?.recommendationType,
           tags: response.metadata?.tags,
-          infographic: response.metadata?.infographic || infographic,
+          infographic: response.metadata?.infographic || infographic || undefined,
           highlights: response.metadata?.highlights || highlights,
         },
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-      speakIfAllowed(response.output);
     } catch (error) {
       console.error('Error sending message:', error);
 
@@ -322,7 +287,6 @@ function App() {
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
-      speakIfAllowed(translations[language].error);
     } finally {
       setIsLoading(false);
     }
@@ -358,24 +322,6 @@ function App() {
     handleSendMessage(translations[language].uploadPrompt, 'image', base64Image);
   };
 
-  const handleVoiceInput = () => {
-    if (isListening) {
-      stopListening();
-    } else {
-      startListening((transcript) => {
-        if (transcript) {
-          handleSendMessage(transcript);
-        }
-      });
-    }
-  };
-
-  const toggleSpeaker = () => {
-    if (isSpeaking) {
-      stopSpeaking();
-    }
-    setSpeakerEnabled((prev) => !prev);
-  };
 
   return (
     <>
@@ -386,27 +332,14 @@ function App() {
           <Header
             theme={theme}
             onToggleTheme={toggleTheme}
-            isSpeaking={speakerEnabled && language === 'id'}
-            onToggleSpeaker={toggleSpeaker}
             isTestMode={isTestMode}
             onToggleTestMode={() => setIsTestMode(!isTestMode)}
             language={language}
             onToggleLanguage={toggleLanguage}
-            onOpenProfile={() => setIsProfileModalOpen(true)}
-            hasProfileData={hasProfileData}
           />
 
           <div className="flex-1 overflow-y-auto px-4 py-6 scrollbar-thin scrollbar-thumb-cyan-400/30 scrollbar-track-transparent">
             <div className="max-w-4xl mx-auto space-y-6">
-              <ProfilePanel
-                profile={profile}
-                language={language}
-                hasProfileData={hasProfileData}
-                onEdit={() => setIsProfileModalOpen(true)}
-              />
-
-              <SessionInsightsPanel messages={messages} profile={profile} language={language} />
-
               <AnimatePresence mode="popLayout">
                 {messages.map((message) => (
                   <ChatBubble key={message.id} message={message} language={language} />
@@ -422,9 +355,6 @@ function App() {
           <ChatInput
             onSendMessage={handleSendMessage}
             onSendImage={handleImageUpload}
-            isListening={isListening}
-            onStartListening={handleVoiceInput}
-            onStopListening={handleVoiceInput}
             disabled={isLoading}
           />
 

@@ -11,6 +11,29 @@ export const useSpeech = (language: Language = 'id') => {
   const [recognition, setRecognition] = useState<any>(null);
   const [currentLanguage, setCurrentLanguage] = useState<Language>(language);
 
+  // Muat voices saat komponen dimount
+  useEffect(() => {
+    if ('speechSynthesis' in window) {
+      // Trigger loading voices
+      speechSynthesis.getVoices();
+      
+      // Event listener untuk saat voices selesai dimuat
+      const loadVoices = () => {
+        const voices = speechSynthesis.getVoices();
+        console.log('Voices loaded:', voices.length);
+        console.log('Indonesian voices available:', 
+          voices.filter(v => v.lang.startsWith('id')).map(v => v.name)
+        );
+      };
+      
+      if (speechSynthesis.getVoices().length > 0) {
+        loadVoices();
+      } else {
+        speechSynthesis.addEventListener('voiceschanged', loadVoices, { once: true });
+      }
+    }
+  }, []);
+
   useEffect(() => {
     setCurrentLanguage(language);
   }, [language]);
@@ -57,24 +80,67 @@ export const useSpeech = (language: Language = 'id') => {
   const speak = useCallback((text: string) => {
     if ('speechSynthesis' in window) {
       speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = currentLanguage === 'id' ? 'id-ID' : 'en-US';
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
+      
+      const speakText = () => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = currentLanguage === 'id' ? 'id-ID' : 'en-US';
+        utterance.rate = 0.85; // Lebih lambat untuk kejelasan
+        utterance.pitch = 1;
 
-      const voices = speechSynthesis.getVoices();
-      const preferredVoice = voices.find(voice =>
-        voice.lang.startsWith(currentLanguage === 'id' ? 'id' : 'en')
-      );
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
+        const voices = speechSynthesis.getVoices();
+        
+        // Log semua voices yang tersedia untuk debugging
+        console.log('Available voices:', voices.map(v => ({ name: v.name, lang: v.lang })));
+        
+        // Untuk bahasa Indonesia, cari voice yang spesifik
+        if (currentLanguage === 'id') {
+          // Cari voice Indonesia dengan berbagai variasi nama
+          const indonesianVoice = 
+            // Google voices
+            voices.find(voice => voice.name.toLowerCase().includes('google') && voice.lang === 'id-ID') ||
+            voices.find(voice => voice.name.toLowerCase().includes('google') && voice.lang.startsWith('id')) ||
+            // Microsoft voices
+            voices.find(voice => voice.name.toLowerCase().includes('microsoft') && voice.lang === 'id-ID') ||
+            voices.find(voice => voice.name.toLowerCase().includes('damayanti')) || // Microsoft Damayanti
+            voices.find(voice => voice.name.toLowerCase().includes('andika')) || // Microsoft Andika
+            // Voices dengan nama Indonesia
+            voices.find(voice => voice.name.toLowerCase().includes('indonesian')) ||
+            voices.find(voice => voice.name.toLowerCase().includes('indonesia')) ||
+            // Semua voice dengan lang id-ID
+            voices.find(voice => voice.lang === 'id-ID') ||
+            // Fallback ke voice yang dimulai dengan 'id'
+            voices.find(voice => voice.lang.startsWith('id'));
+          
+          if (indonesianVoice) {
+            console.log('Selected Indonesian voice:', indonesianVoice.name, indonesianVoice.lang);
+            utterance.voice = indonesianVoice;
+          } else {
+            console.warn('No Indonesian voice found! Using default.');
+          }
+        } else {
+          // Untuk bahasa Inggris
+          const englishVoice = voices.find(voice =>
+            voice.lang.startsWith('en')
+          );
+          if (englishVoice) {
+            utterance.voice = englishVoice;
+          }
+        }
+
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => setIsSpeaking(false);
+
+        speechSynthesis.speak(utterance);
+      };
+
+      // Pastikan voices sudah dimuat
+      if (speechSynthesis.getVoices().length > 0) {
+        speakText();
+      } else {
+        // Tunggu voices dimuat
+        speechSynthesis.addEventListener('voiceschanged', speakText, { once: true });
       }
-
-      utterance.onstart = () => setIsSpeaking(true);
-      utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
-
-      speechSynthesis.speak(utterance);
     }
   }, [currentLanguage]);
 
