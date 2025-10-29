@@ -37,7 +37,7 @@ export const Header = ({
               animate={{ opacity: 1, x: 0 }}
               className="text-lg font-bold bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 bg-clip-text text-transparent"
             >
-              CANTIK.AI
+              SKINCHAT
             </motion.h1>
           </div>
         </div>
